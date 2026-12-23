@@ -1,0 +1,77 @@
+/* HI-FI 구성도 */
+.hifi { --hl: #2b6f92; --hb: #cbd5e0; --hc: #ffffff; font-size: 15px; line-height: 1.45; margin: 1em 0 2em; }
+.hifi-power { --hl: #a8501c; }
+.hifi-network { --hl: #447036; }
+.dark .hifi, [data-theme="dark"] .hifi { --hb: #4a5560; --hc: #2a2f35; --hl: #7cc0e0; }
+.dark .hifi-power, [data-theme="dark"] .hifi-power { --hl: #eba077; }
+.dark .hifi-network, [data-theme="dark"] .hifi-network { --hl: #9ccb8a; }
+.post-content .hifi ul { list-style: none; margin: 0; padding: 0; }
+.post-content .hifi li { margin: 0; }
+.hifi strong { font-weight: 650; }
+.hifi-view { margin: 0 0 2.2em; }
+.post-content .hifi-title { margin: 0 0 .9em; padding-left: .6em; border-left: 4px solid var(--hl); }
+.hifi-title strong { font-size: 1.15em; }
+.hifi-title span { color: var(--secondary); margin-left: .4em; }
+.hifi-kind { display: inline-block; color: var(--hl); font-size: 13px; font-weight: 650; }
+.hifi-maker { color: var(--secondary); font-size: 14px; }
+.hifi-cable { color: var(--content); font-size: 13.5px; }
+
+/* 신호: 위에서 아래로 모이는 그림 */
+.hifi-join { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.hifi-card { background: var(--hc); border: 1px solid var(--hb); border-top: 3px solid var(--hl); border-radius: 6px; padding: .55em .8em; width: 100%; max-width: 300px; box-sizing: border-box; }
+.hifi-card .hifi-kind, .hifi-card strong, .hifi-card .hifi-maker { display: block; }
+.hifi-card strong { font-size: 1.08em; }
+.hifi .hifi-card ul { margin-top: .4em; padding-top: .4em; border-top: 1px solid var(--hb); font-size: 13.5px; }
+.hifi-card li span { color: var(--secondary); }
+.hifi-inputs { display: flex; width: 100%; align-items: stretch; }
+.hifi-input { flex: 1 1 0; display: flex; flex-direction: column; padding: 0 6px; min-width: 0; }
+.hifi-inputs.is-multi > .hifi-input:has(.is-multi) { flex-grow: 2; }
+.hifi-down { position: relative; flex: 1 0 auto; min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 8px 0 14px; }
+.hifi-down::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--hl); }
+.hifi-down .hifi-cable { position: relative; background: var(--theme); padding: 1px 6px; text-align: center; }
+.hifi-inputs:not(.is-multi) > .hifi-input > .hifi-down::after,
+.hifi-inputs.is-multi::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border: 6px solid transparent; border-top: 8px solid var(--hl); border-bottom: 0; }
+.hifi-inputs.is-multi { position: relative; padding-bottom: 20px; }
+.hifi-inputs.is-multi::before { content: ""; position: absolute; left: 50%; bottom: 0; height: 20px; border-left: 2px solid var(--hl); }
+.hifi-inputs.is-multi > .hifi-input { position: relative; }
+.hifi-inputs.is-multi > .hifi-input::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; border-top: 2px solid var(--hl); }
+.hifi-inputs.is-multi > .hifi-input:first-child::after { left: 50%; }
+.hifi-inputs.is-multi > .hifi-input:last-child::after { right: 50%; }
+
+/* 전원, 네트워크: 위에서 아래로 갈라지는 그림 */
+.hifi-tree { margin-bottom: 1.1em; }
+.hifi-node { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 4px 0; }
+.hifi-box { background: var(--hc); border: 1px solid var(--hb); border-left: 3px solid var(--hl); border-radius: 6px; padding: .3em .7em; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5em; }
+.hifi-node > .hifi-cable::after { content: " →"; color: var(--hl); font-weight: 700; }
+.post-content .hifi ul.is-branch { margin-left: 16px; }
+.hifi .is-branch > li { position: relative; padding-left: 24px; }
+.hifi .is-branch > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--hl); }
+.hifi .is-branch > li:last-child::before { bottom: auto; height: 21px; }
+.hifi .is-branch > li::after { content: ""; position: absolute; left: 0; top: 20px; width: 18px; border-top: 2px solid var(--hl); }
+.hifi .is-chain > li > .hifi-node { position: relative; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; padding: 0 0 4px; margin-top: -4px; }
+.hifi .is-chain > li > .hifi-node > .hifi-cable { position: relative; padding: 9px 0 9px 30px; }
+.hifi .is-chain > li > .hifi-node > .hifi-cable::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 6px; border-left: 2px solid var(--hl); }
+.hifi .is-chain > li > .hifi-node > .hifi-cable::after { content: ""; position: absolute; left: 11px; bottom: 0; border: 6px solid transparent; border-top: 8px solid var(--hl); border-bottom: 0; }
+
+.hifi-fold summary { cursor: pointer; color: var(--primary); padding: .4em 0; }
+.hifi-full { font-size: 14px; }
+
+@media (max-width: 640px) {
+  .hifi-inputs.is-multi { flex-direction: column; padding: 0 0 18px 14px; box-sizing: border-box; }
+  .hifi-inputs.is-multi::before { left: 0; height: 18px; }
+  .hifi-inputs.is-multi > .hifi-input::before { content: ""; position: absolute; left: -14px; top: 0; bottom: 0; border-left: 2px solid var(--hl); }
+  .hifi-inputs.is-multi > .hifi-input:first-child::before { top: auto; height: 30px; }
+  .hifi-inputs.is-multi::after { left: 1px; }
+  .hifi-inputs.is-multi > .hifi-input { padding: 0 0 12px; }
+  .hifi-inputs.is-multi > .hifi-input::after,
+  .hifi-inputs.is-multi > .hifi-input:first-child::after,
+  .hifi-inputs.is-multi > .hifi-input:last-child::after { left: -14px; right: auto; width: 14px; bottom: 28px; }
+  .hifi-inputs.is-multi > .hifi-input > .hifi-down { min-height: 34px; padding: 6px 0; justify-content: flex-start; }
+  .hifi-inputs.is-multi > .hifi-input > .hifi-down::before { display: none; }
+  .hifi-inputs.is-multi > .hifi-input > .hifi-down .hifi-cable { padding-left: 6px; }
+  .hifi-input { padding: 0; }
+  .hifi-join { align-items: flex-start; }
+  .hifi-inputs:not(.is-multi) > .hifi-input > .hifi-down { justify-content: flex-start; padding-left: 0; }
+  .hifi-inputs:not(.is-multi) > .hifi-input > .hifi-down::before, .hifi-inputs:not(.is-multi) > .hifi-input > .hifi-down::after { left: 16px; }
+  .hifi-inputs:not(.is-multi) > .hifi-input > .hifi-down .hifi-cable { margin-left: 26px; }
+}

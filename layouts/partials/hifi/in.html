@@ -1,0 +1,15 @@
+{{- /* 신호 그림: 입력 기기를 위에, 받는 기기를 아래에 둔다. */ -}}
+{{- $ctx := . -}}{{- $n := index .nodes .id -}}
+{{- $in := where .edges "to" .id -}}
+<div class="hifi-join">
+{{- if and $in (lt .depth 12) -}}
+<div class="hifi-inputs{{ if gt (len $in) 1 }} is-multi{{ end }}">
+{{- range $in -}}
+<div class="hifi-input">{{ partial "hifi/in.html" (dict "id" .from "nodes" $ctx.nodes "edges" $ctx.edges "self" $ctx.self "depth" (add $ctx.depth 1)) }}<div class="hifi-down"><span class="hifi-cable">{{ .cable }}</span></div></div>
+{{- end -}}
+</div>
+{{- end -}}
+<div class="hifi-card">{{ with $n.kind }}<span class="hifi-kind">{{ . }}</span>{{ end }}<strong>{{ $n.label }}</strong>{{ with $n.maker }}<span class="hifi-maker">{{ . }}</span>{{ end }}
+{{- $loops := where .self "from" .id -}}
+{{- if or $n.specs $loops }}<ul>{{ range $n.specs }}<li><span>{{ .k }}</span> {{ .v }}</li>{{ end }}{{ range $loops }}<li><span>{{ cond (eq site.Language.Lang "ko") "자체 연결" "Loopback" }}</span> {{ .cable }}</li>{{ end }}</ul>{{ end }}</div>
+</div>

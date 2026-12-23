@@ -1,0 +1,11 @@
+{{- /* 전원, 네트워크 그림: 갈라질 때만 들여쓰고, 한 줄로 이어지면 아래로 곧게 내린다. */ -}}
+{{- $ctx := . -}}{{- $n := index .nodes .id -}}
+{{- $out := where .edges "from" .id -}}
+<div class="hifi-node">{{ with .cable }}<span class="hifi-cable">{{ . }}</span>{{ end }}<span class="hifi-box">{{ with $n.kind }}<span class="hifi-kind">{{ . }}</span>{{ end }}<strong>{{ $n.label }}</strong>{{ with $n.maker }}<span class="hifi-maker">{{ . }}</span>{{ end }}</span></div>
+{{- if and $out (lt .depth 20) -}}
+<ul class="{{ if gt (len $out) 1 }}is-branch{{ else }}is-chain{{ end }}">
+{{- range $out -}}
+<li>{{ partial "hifi/out.html" (dict "id" .to "nodes" $ctx.nodes "edges" $ctx.edges "cable" .cable "depth" (add $ctx.depth 1)) }}</li>
+{{- end -}}
+</ul>
+{{- end -}}

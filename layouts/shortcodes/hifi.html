@@ -1,0 +1,55 @@
+{{- /* HI-FI 구성도: hifi-audio/<이름>.puml 하나를 읽어 신호, 전원, 네트워크 세 그림으로 나눠 그린다.
+     화살표 규칙:  -->  오디오 신호   ..>  전원   --|>  네트워크
+     사용법: {{< hifi "system_2609" >}}, 접어 두려면 {{< hifi "system_260306" "fold" >}} */ -}}
+{{- $name := .Get 0 -}}
+{{- $fold := eq (.Get 1) "fold" -}}
+{{- $src := os.ReadFile (printf "hifi-audio/%s.puml" $name) -}}
+{{- $ko := eq site.Language.Lang "ko" -}}
+{{- $nodes := newScratch -}}{{- $count := newScratch -}}{{- $seen := newScratch -}}
+{{- range findRESubmatch `(?m)^object "([^"]+)" as (\w+)` $src }}{{ $count.Add (index . 1) 1 }}{{ end -}}
+{{- range findRESubmatch `(?m)^object "([^"]+)" as (\w+)` $src -}}
+  {{- $full := index . 1 -}}{{- $id := index . 2 -}}
+  {{- $seen.Add $full 1 -}}
+  {{- $kind := "" -}}{{- $label := $full -}}
+  {{- with findRESubmatch `^\[([^\]]+)\]\s*(.+)$` $full }}{{ $kind = index (index . 0) 1 }}{{ $label = index (index . 0) 2 }}{{ end -}}
+  {{- if gt ($count.Get $full) 1 }}{{ $label = printf "%s #%d" $label ($seen.Get $full) }}{{ end -}}
+  {{- $maker := "" -}}{{- $specs := slice -}}
+  {{- range findRESubmatch (printf `(?m)^%s\s*:\s*([^:\n]+):\s*(.+)$` $id) $src -}}
+    {{- if eq (index . 1) "Made by" }}{{ $maker = trim (index . 2) " \r" }}{{ else }}{{ $specs = $specs | append (dict "k" (index . 1) "v" (trim (index . 2) " \r")) }}{{ end -}}
+  {{- end -}}
+  {{- $nodes.Set $id (dict "id" $id "kind" $kind "label" $label "maker" $maker "specs" $specs) -}}
+{{- end -}}
+{{- $sig := slice -}}{{- $pow := slice -}}{{- $net := slice -}}{{- $self := slice -}}
+{{- range findRESubmatch `(?m)^(\w+)\s*(-->|\.\.>|--\|>)\s*(\w+)\s*:\s*(.+)$` $src -}}
+  {{- $e := dict "from" (index . 1) "to" (index . 3) "cable" (trim (index . 4) " \r") -}}
+  {{- if eq $e.from $e.to }}{{ $self = $self | append $e -}}
+  {{- else if eq (index . 2) "-->" }}{{ $sig = $sig | append $e -}}
+  {{- else if eq (index . 2) "..>" }}{{ $pow = $pow | append $e -}}
+  {{- else }}{{ $net = $net | append $e }}{{ end -}}
+{{- end -}}
+{{- $all := $nodes.Values -}}
+{{- $views := slice
+  (dict "key" "signal" "edges" $sig "title" (cond $ko "오디오 신호" "Audio signal") "note" (cond $ko "음원에서 스피커까지" "From the sources to the speakers"))
+  (dict "key" "power" "edges" $pow "title" (cond $ko "전원" "Power") "note" (cond $ko "전원 공급원에서 각 기기까지" "From the power sources to each component"))
+  (dict "key" "network" "edges" $net "title" (cond $ko "네트워크" "Network") "note" (cond $ko "벽면 단자에서 재생 기기까지" "From the wall socket to the players")) -}}
+{{- if $fold }}<details class="hifi-fold"><summary>{{ cond $ko "구성도 펼치기" "Show the diagrams" }}</summary>{{ end -}}
+<div class="hifi">
+{{- range $v := $views -}}{{- if $v.edges -}}
+<section class="hifi-view hifi-{{ $v.key }}">
+<p class="hifi-title"><strong>{{ $v.title }}</strong> <span>{{ $v.note }}</span></p>
+{{- $froms := slice -}}{{- $tos := slice -}}
+{{- range $v.edges }}{{ $froms = $froms | append .from }}{{ $tos = $tos | append .to }}{{ end -}}
+{{- if eq $v.key "signal" -}}
+  {{- range (complement $froms $tos | uniq) -}}
+    {{- partial "hifi/in.html" (dict "id" . "nodes" $all "edges" $v.edges "self" $self "depth" 0) -}}
+  {{- end -}}
+{{- else -}}
+  {{- range (complement $tos $froms | uniq) -}}
+    <div class="hifi-tree">{{ partial "hifi/out.html" (dict "id" . "nodes" $all "edges" $v.edges "cable" "" "depth" 0) }}</div>
+  {{- end -}}
+{{- end -}}
+</section>
+{{- end -}}{{- end -}}
+<p class="hifi-full"><a href="https://www.plantuml.com/plantuml/proxy?fmt=svg&amp;src=https://raw.githubusercontent.com/zebehn/zebehn.github.io/main/hifi-audio/{{ $name }}.puml" target="_blank" rel="noopener">{{ cond $ko "전체 연결을 한 장으로 보기 (새 창)" "See every connection in one diagram (new tab)" }}</a></p>
+</div>
+{{- if $fold }}</details>{{ end -}}

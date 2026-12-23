@@ -68,36 +68,36 @@ poweramp --> speaker : Nordost Frey (2m)
 phononamp --> preamp : Nordost Frey 2 RCA (1m)
 turntable --> phononamp: Nordost Frey RCA (1m)
 
-wallpowersocket --> powerregenerator : Odin Fake (3m)
-powerregenerator --> dac : YooSungWoon
-powerregenerator --> preamp: YooSungWoon
-powerregenerator --> poweramp: YooSungWoon
+wallpowersocket ..> powerregenerator : Odin Fake (3m)
+powerregenerator ..> dac : YooSungWoon
+powerregenerator ..> preamp: YooSungWoon
+powerregenerator ..> poweramp: YooSungWoon
 
-wallpowersocket --> multitap1: Golden Strada PS#308
+wallpowersocket ..> multitap1: Golden Strada PS#308
 
-dcfilter1 --> multitap2: Bundle PowerCable
-multitap2 --> adaptor2: Self
-adaptor2 --> turntable: 12V
-multitap2 --> adaptor3: Self
-multitap2 --> adaptor4: Self
-adaptor4 --> batterypack: USB3 Cable
+dcfilter1 ..> multitap2: Bundle PowerCable
+multitap2 ..> adaptor2: Self
+adaptor2 ..> turntable: 12V
+multitap2 ..> adaptor3: Self
+multitap2 ..> adaptor4: Self
+adaptor4 ..> batterypack: USB3 Cable
 
-multitap1 --> speaker: Odin Fake (2m)
-multitap1 --> adaptor1: Odin Fake (1.5m)
-multitap1 --> netswitch: Odin Fake (1.5m)
-multitap1 --> dcfilter1: Bundle (1.5m)
-adaptor1 --> phononamp: 5V DC
-batterypack --> wirelessrouter: USB-DC Cable (5V)
-batterypack --> fiberhub2: USB-DC Cable (5V)
-adaptor3 --> fiberhub1: 5V
+multitap1 ..> speaker: Odin Fake (2m)
+multitap1 ..> adaptor1: Odin Fake (1.5m)
+multitap1 ..> netswitch: Odin Fake (1.5m)
+multitap1 ..> dcfilter1: Bundle (1.5m)
+adaptor1 ..> phononamp: 5V DC
+batterypack ..> wirelessrouter: USB-DC Cable (5V)
+batterypack ..> fiberhub2: USB-DC Cable (5V)
+adaptor3 ..> fiberhub1: 5V
 
 
 dac --> dac: Entreq Konstantin USB Cable
 
-walllansocket --> wirelessrouter: LAN Cable
-wirelessrouter --> netswitch: Audioquest RJ45-G Cat5e LAN Cable
-netswitch --> fiberhub1: Vention LAN Cable
-fiberhub1 --> fiberhub2: Fiber Cable
-fiberhub2 --> dac: AIM NA5 LAN Cable
+walllansocket --|> wirelessrouter: LAN Cable
+wirelessrouter --|> netswitch: Audioquest RJ45-G Cat5e LAN Cable
+netswitch --|> fiberhub1: Vention LAN Cable
+fiberhub1 --|> fiberhub2: Fiber Cable
+fiberhub2 --|> dac: AIM NA5 LAN Cable
 
 @enduml
