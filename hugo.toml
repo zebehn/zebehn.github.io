@@ -42,7 +42,7 @@ buildExpired = false
     weight = 1
     languageCode = "en-us"
     [languages.en.params]
-      description = "Principal Researcher at ETRI - Social Human-Robot Interaction, Foundation Models for Robotics"
+      description = "ETRI Principal Researcher: Social HRI and Foundation Models for Robotics"
       [languages.en.params.profileMode]
         enabled = true
         title = "Minsu Jang"
