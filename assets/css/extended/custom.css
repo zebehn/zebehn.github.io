@@ -71,3 +71,16 @@ a:hover {
     padding: 1em;
     background: transparent;
 }
+
+/* Project links on the home profile: underline and stronger weight so they read as links. */
+.profile .profile_inner > span a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+}
+
+.profile .profile_inner > span a:hover {
+    color: var(--secondary);
+}
