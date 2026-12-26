@@ -9,6 +9,11 @@ categories: ["오디오"]
 
 <!--more-->
 
+![audiomachina의-pure-system을-들이다](/images/blog/audiomachina의-pure-system을-들이다-1.jpg)
+
+
+![audiomachina의-pure-system을-들이다](/images/blog/audiomachina의-pure-system을-들이다-2.jpg)
+
 2008년 3월 8일 올렸던 글의 제목이다.
 
 
